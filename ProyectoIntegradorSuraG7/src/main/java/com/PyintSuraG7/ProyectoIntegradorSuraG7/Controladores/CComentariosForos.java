@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/comentarios-foros")
+@RequestMapping("/comentariosforos")
 public class CComentariosForos {
 
     @Autowired

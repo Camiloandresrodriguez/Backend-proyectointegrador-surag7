@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/usuario-mensajes")
+@RequestMapping("/usuariomensajes")
 public class CUsuariomensaje {
 
     @Autowired

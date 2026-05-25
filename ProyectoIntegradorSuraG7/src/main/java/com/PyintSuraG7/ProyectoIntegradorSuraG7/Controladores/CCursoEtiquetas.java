@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/curso-etiquetas")
+@RequestMapping("/cursoetiquetas")
 public class CCursoEtiquetas {
 
     @Autowired
