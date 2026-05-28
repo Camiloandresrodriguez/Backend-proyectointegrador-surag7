@@ -2,10 +2,12 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Schema(name = "ComentarioForo", description = "Entidad que representa un comentario realizado en un foro.")
 @Entity
 @Table(name = "comentariosforos")
 
@@ -17,15 +19,19 @@ public class MComentariosForos
 {
     @Id
     @Column(length = 20,nullable = false)
+    @Schema(description = "Identificador del comentario.", example = "COM-0001")
     private String idcomentario;
 
     @Column(length = 250,nullable = false)
+    @Schema(description = "Contenido del comentario.", example = "Excelente aporte, gracias.")
     private String contenidocomentarioforos;
 
     @Column(length = 15, nullable = false)
+    @Schema(description = "Fecha de publicación del comentario.", example = "2026-05-20")
     private LocalDate fechapublicaioncomentarioforos;
 
     @Column(length = 10,nullable = false)
+    @Schema(description = "Estado del comentario.", example = "ACTIVO")
     private String activocomentarioforos;
 
     @ManyToOne

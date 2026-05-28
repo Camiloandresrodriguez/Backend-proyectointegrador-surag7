@@ -1,12 +1,15 @@
 package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
+@Schema(name = "CursoEtiqueta", description = "Entidad que relaciona un curso con una etiqueta.")
 @Entity
 @Table(name = "cursoetiquetas")
 public class MCursoEtiquetas {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Consecutivo de la relación curso-etiqueta.", example = "1")
     private Integer consecutivocursoetiqueta;
 
 

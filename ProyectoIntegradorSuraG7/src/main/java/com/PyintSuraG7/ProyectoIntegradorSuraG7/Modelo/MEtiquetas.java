@@ -2,10 +2,12 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.util.List;
 
+@Schema(name = "Etiqueta", description = "Entidad que representa una etiqueta para clasificar cursos.")
 @Entity
 @Table(name = "etiquetas")
 @JsonIdentityInfo(
@@ -15,8 +17,10 @@ import java.util.List;
 public class MEtiquetas {
     @Id
     @Column(length = 11, nullable = false)
+    @Schema(description = "Identificador de la etiqueta.", example = "ETQ-001")
     private String ideetiqueta;
     @Column(length = 100, nullable = false)
+    @Schema(description = "Nombre de la etiqueta.", example = "Backend")
     private String nombreetiqueta;
 
     //Relaciones

@@ -2,9 +2,11 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
+@Schema(name = "Usuario", description = "Entidad que representa un usuario del sistema.")
 @Entity
 @Table(name = "usuarios")
 @JsonIdentityInfo(
@@ -14,51 +16,66 @@ public class MUsuario
 {
     @Id
     @Column(length = 16, nullable = false)
+    @Schema(description = "Identificador del usuario.", example = "1000123456789012")
     private String ideusuario;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Schema(description = "Tipo de documento del usuario.", example = "CC")
     private ETipoDocumento tipodocumento;
 
     @Column(length = 15,nullable = false)
+    @Schema(description = "Nombre de usuario para inicio de sesión.", example = "jzapata")
     private String usuario;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Schema(description = "Rol del usuario.", example = "CLIENTE")
     private ERol rol;
 
     @Column(length = 70, nullable = false)
+    @Schema(description = "Nombres del usuario.", example = "Jaime")
     private String nombresusuario;
 
     @Column(length = 70, nullable = false)
+    @Schema(description = "Apellidos del usuario.", example = "Zapata")
     private String apellidousuario;
 
     @Column(length = 70, nullable = false)
+    @Schema(description = "Correo electrónico del usuario.", example = "jaime@example.com")
     private String correousuario;
 
     @Column(length = 15)
+    @Schema(description = "Teléfono del usuario.", example = "3001234567")
     private String telefonousuario;
 
     @Column(length = 150)
+    @Schema(description = "Dirección de residencia del usuario.", example = "Calle 123 #45-67")
     private String direccionusuario;
 
     @Column (nullable = false)
+    @Schema(description = "Fecha de nacimiento del usuario.", example = "2000-01-31")
     private LocalDate fechadenacimientousuario;
 
     @Column (length = 80,nullable = false)
+    @Schema(description = "Ciudad de residencia del usuario.", example = "Bogotá")
     private String ciudadoresidenciausuario;
 
     @Column (nullable = false)
+    @Schema(description = "Nivel académico del usuario.", example = "Universitario")
     private String nivelacademico;
 
     @Column(length = 255, nullable = false)
+    @Schema(description = "Contraseña del usuario (solo para envío en requests).", accessMode = Schema.AccessMode.WRITE_ONLY)
     private String contrasena;
 
     @Column(nullable = false)
+    @Schema(description = "Fecha de registro del usuario.", example = "2026-01-15")
     private LocalDate fecharegistrousuario;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Schema(description = "Estado de activación del usuario.", example = "ACTIVO")
     private EActivo activousuario;
 
     //Constructor vacío
