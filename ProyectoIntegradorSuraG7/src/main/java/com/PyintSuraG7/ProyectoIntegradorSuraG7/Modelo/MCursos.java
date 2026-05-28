@@ -2,11 +2,13 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Schema(name = "Curso", description = "Entidad que representa un curso.")
 @Entity
 @Table(name = "cursos")
 @JsonIdentityInfo(
@@ -16,24 +18,34 @@ import java.util.List;
 public class MCursos {
     @Id
     @Column(length = 11,nullable = false)
+    @Schema(description = "Identificador del curso.", example = "CUR-001")
     private String idecurso;
     @Column(length = 150,nullable = false)
+    @Schema(description = "Título del curso.", example = "Fundamentos de Java")
     private String titulocurso;
     @Column (length = 250,nullable = false)
+    @Schema(description = "Descripción del curso.", example = "Curso introductorio a Java.")
     private String descripcioncurso;
     @Column(length = 255, nullable = false)
+    @Schema(description = "URL de imagen asociada al curso.", example = "https://example.com/curso.jpg")
     private String imagencurso;
     @Column(length = 12,nullable = false)
+    @Schema(description = "Nivel del curso.", example = "BASICO")
     private String nivelcurso;
     @Column(length = 11,nullable = false)
+    @Schema(description = "Duración del curso.", example = "10h")
     private String duracioncurso;
     @Column(length = 5,nullable = false)
+    @Schema(description = "Estado del curso.", example = "ACT")
     private String estadocurso;
     @Column (length = 10,nullable = false)
+    @Schema(description = "Fecha de creación del curso.", example = "2026-05-01")
     private LocalDate fechacreacioncurso;
     @Column(length = 10,nullable = false)
+    @Schema(description = "Fecha de inicio del curso.", example = "2026-06-01")
     private LocalDate fechainiciocurso;
     @Column(length = 10,nullable = false)
+    @Schema(description = "Fecha de finalización del curso.", example = "2026-06-30")
     private  LocalDate fechafinalizacioncurso;
 
     // relaciones

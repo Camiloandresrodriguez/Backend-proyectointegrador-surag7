@@ -2,10 +2,12 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Schema(name = "UsuarioAnuncio", description = "Entidad que registra lectura/relación entre usuario y anuncio.")
 @Entity
 @Table(name = "Usuarioanuncio")
 @JsonIdentityInfo(
@@ -16,15 +18,19 @@ public class MUsuarioanuncio
 {
     @Id
     @Column(length = 20,nullable = false)
+    @Schema(description = "Consecutivo de usuario-anuncio.", example = "UA-0001")
     private String consecutivousuarioanuncio;
 
     @Column(nullable = false)
+    @Schema(description = "Código del anuncio asociado.", example = "ANU-0001")
     private String codanuncio;
 
     @Column(length = 15, nullable = false)
+    @Schema(description = "Fecha de lectura del anuncio.", example = "2026-05-26")
     private LocalDate fechalectura;
 
     @Column(length = 10, nullable = false)
+    @Schema(description = "Indicador de lectura.", example = "SI")
     private String leido;
 
     @ManyToOne

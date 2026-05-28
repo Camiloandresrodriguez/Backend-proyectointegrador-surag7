@@ -1,15 +1,19 @@
 package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
+@Schema(name = "Inscripcion", description = "Entidad que representa la inscripción de un usuario a un curso.")
 @Entity
 @Table(name = "inscripcion")
 public class MInscripcion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Schema(description = "Código de inscripción.", example = "1")
     private Long codinscripcion;
 
     @Column(length = 5)
+    @Schema(description = "Indicador de anulación de la inscripción.", example = "NO")
     private String anularinscripcion;
 
     // Relaciones

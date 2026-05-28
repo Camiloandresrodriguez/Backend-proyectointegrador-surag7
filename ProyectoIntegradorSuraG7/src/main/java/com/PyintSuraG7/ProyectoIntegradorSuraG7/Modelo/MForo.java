@@ -2,11 +2,13 @@ package com.PyintSuraG7.ProyectoIntegradorSuraG7.Modelo;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Schema(name = "Foro", description = "Entidad que representa un foro creado por un usuario.")
 @Entity
 @Table
 
@@ -17,18 +19,23 @@ import java.util.List;
 public class MForo {
     @Id
     @Column(length = 20, nullable = false)
+    @Schema(description = "Identificador del foro.", example = "FOR-0001")
     private String idforo;
 
     @Column(length = 70, nullable = false)
+    @Schema(description = "Título del foro.", example = "Dudas sobre JPA")
     private String tituloforo;
 
     @Column(length = 150, nullable = false)
+    @Schema(description = "Descripción del foro.", example = "Espacio para resolver dudas de JPA.")
     private String descripcionforo;
 
     @Column(length = 15, nullable = false)
+    @Schema(description = "Fecha de creación del foro.", example = "2026-05-18")
     private LocalDate fechacreacionforo;
 
     @Column(length = 10, nullable = false)
+    @Schema(description = "Estado del foro.", example = "ACTIVO")
     private String activoforo;
 
     @ManyToOne
